@@ -200,6 +200,7 @@
     var wa = document.getElementById("submit-whatsapp");
     wa.href = "https://wa.me/?text=" + encodeURIComponent(msg);
     wa.hidden = false;
+    wa.scrollIntoView({behavior:"smooth", block:"center"});
     out.focus();
     out.select();
   });
