@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPLIZ — Um canal feito por você | Filmes alternativos de lei de incentivo</title>
+<meta name="description" content="SPLIZ: portal gratuito de filmes alternativos feitos com leis de incentivo (Paulo Gustavo, Aldir Blanc). Assista, vote com estrelas e valorize o cinema de Sete Lagoas e do Brasil.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 8 L72 24 L28 30 Z' fill='%2339c53d'/%3E%3Cpath d='M28 36 L58 52 L28 70 Z' fill='%23ff1a1a'/%3E%3Cpath d='M52 34 L88 58 L70 70 L42 46 Z' fill='%2300b7eb'/%3E%3Cpath d='M28 76 L78 62 L34 94 Z' fill='%23ff7a00'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="brand-bar" aria-hidden="true"><span class="b-green"></span><span class="b-red"></span><span class="b-blue"></span><span class="b-orange"></span></div>
+
+<header class="site-header">
+  <a class="logo" href="#topo" aria-label="SPLIZ — página inicial">
+    <!-- Símbolo SPLIZ recriado em SVG: as formas coloridas formam o S e um play -->
+    <svg class="logo-symbol" viewBox="0 0 100 100" role="img" aria-label="Símbolo SPLIZ: formas coloridas formando um S e um play">
+      <path d="M28 6 L74 23 L28 30 Z" fill="#39c53d"/>
+      <path d="M28 36 L60 53 L28 72 Z" fill="#ff1a1a"/>
+      <path d="M53 33 L90 58 L71 71 L42 46 Z" fill="#00b7eb"/>
+      <path d="M28 77 L80 62 L34 96 Z" fill="#ff7a00"/>
+    </svg>
+    <span class="logo-text"><strong>SPLIZ</strong><small>Um canal feito por você</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Navegação principal">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#sete-lagoas">Cinema de Sete Lagoas</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#enviar">Enviar filme</a>
+    <a href="#apoie">Apoie a SPLIZ</a>
+  </nav>
+</header>
+
+<main id="topo">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-kicker">Filmes feitos com lei de incentivo, abertos para a sociedade</p>
+    <h1 id="hero-title">Filmes alternativos?<br><span class="hero-spliz">Dá um SPLIZ.</span></h1>
+    <p class="hero-sub">Produções da Lei Paulo Gustavo e da Lei Aldir Blanc que quase ninguém consegue ver — aqui você assiste de graça, vota com estrelas e ajuda a ratificar os melhores. <strong>Aqui sua produção tem valor.</strong></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#sete-lagoas">▶ Cinema de Sete Lagoas</a>
+      <a class="btn btn-ghost" href="#enviar">Enviar meu filme</a>
+    </div>
+  </section>
+
+  <section id="catalogo" class="section" aria-labelledby="catalogo-title">
+    <h2 id="catalogo-title">Catálogo</h2>
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Filtrar filmes">
+        <button type="button" class="chip is-active" data-filter="todos">Todos</button>
+        <button type="button" class="chip" data-filter="sete-lagoas">★ Só Sete Lagoas</button>
+        <button type="button" class="chip" data-filter="Lei Paulo Gustavo">Lei Paulo Gustavo</button>
+        <button type="button" class="chip" data-filter="Lei Aldir Blanc">Lei Aldir Blanc</button>
+      </div>
+      <label class="search">
+        <span class="sr-only">Buscar filme pelo título</span>
+        <input id="search" type="search" placeholder="Buscar pelo título…" autocomplete="off">
+      </label>
+    </div>
+    <p id="catalog-count" class="count" aria-live="polite"></p>
+    <div id="film-grid" class="film-grid"></div>
+    <p id="catalog-empty" class="empty" hidden>Nenhum filme encontrado nesse filtro ainda. Filmes nacionais da Paulo Gustavo e da Aldir Blanc entram conforme os autores autorizarem.</p>
+  </section>
+
+  <section id="sete-lagoas" class="section section-local" aria-labelledby="sl-title">
+    <h2 id="sl-title">★ Cinema de Sete Lagoas</h2>
+    <p class="section-sub">Prioridade da SPLIZ: os filmes feitos aqui. Quem já autorizou, você assiste agora; os demais aguardam a autorização dos autores.</p>
+    <div id="local-grid" class="film-grid"></div>
+  </section>
+
+  <section id="ranking" class="section" aria-labelledby="ranking-title">
+    <h2 id="ranking-title">Ranking SPLIZ</h2>
+    <p class="section-sub">O público classifica com 1 a 5 estrelas. Nesta primeira versão os votos ficam salvos neste aparelho; os votos globais de todo mundo vêm na próxima etapa.</p>
+    <div class="ranking-cols">
+      <div>
+        <h3>🏆 Os melhores</h3>
+        <ol id="ranking-best" class="ranking-list"></ol>
+      </div>
+      <div>
+        <h3>Os piores</h3>
+        <ol id="ranking-worst" class="ranking-list"></ol>
+      </div>
+    </div>
+    <p id="ranking-empty" class="empty">Ainda sem votos. Assista a um filme no catálogo e dê suas estrelas!</p>
+  </section>
+
+  <section id="enviar" class="section" aria-labelledby="enviar-title">
+    <h2 id="enviar-title">Enviar filme para a SPLIZ</h2>
+    <p class="section-sub">Realizador: preencha e gere a mensagem pronta para enviar à curadoria. A exibição é <strong>gratuita, não exclusiva e revogável a qualquer hora</strong> — o filme continua seu.</p>
+    <form id="submit-form" class="form">
+      <label>Título do filme *<input name="title" required></label>
+      <label>Direção *<input name="director" required></label>
+      <div class="form-row">
+        <label>Cidade *<input name="city" required placeholder="Ex.: Sete Lagoas"></label>
+        <label>UF<input name="state" maxlength="2" placeholder="MG"></label>
+      </div>
+      <label>Lei / edital
+        <select name="law">
+          <option>Lei Paulo Gustavo</option>
+          <option>Lei Aldir Blanc</option>
+          <option>Edital municipal</option>
+          <option>Edital estadual</option>
+          <option>Outro</option>
+        </select>
+      </label>
+      <label>Link do filme no YouTube *<input name="youtube" type="url" required placeholder="https://youtu.be/…"></label>
+      <label>Seu nome e WhatsApp/e-mail *<input name="contact" required></label>
+      <label class="check">
+        <input type="checkbox" name="authorization" required>
+        <span>Declaro que sou o autor/detentor dos direitos (ou tenho autorização dele) e autorizo a exibição gratuita, não exclusiva e revogável do filme na SPLIZ, com patrocinadores ao redor da página.</span>
+      </label>
+      <button type="submit" class="btn btn-primary">Gerar mensagem de envio</button>
+      <label id="submit-output-wrap" hidden>Mensagem pronta (copie e envie para a curadoria)
+        <textarea id="submit-output" rows="9" readonly></textarea>
+      </label>
+      <a id="submit-whatsapp" class="btn btn-ghost" href="#" target="_blank" rel="noopener" hidden>Abrir no WhatsApp</a>
+    </form>
+  </section>
+
+  <section id="apoie" class="section" aria-labelledby="apoie-title">
+    <h2 id="apoie-title">Apoie a SPLIZ</h2>
+    <p class="section-sub">O público <strong>nunca paga para assistir</strong> — o filme de incentivo já foi pago pela sociedade. A SPLIZ se sustenta por quem ganha com a vitrine:</p>
+    <ul class="support-grid">
+      <li><h3>Patrocínio local</h3><p>Empresas de Sete Lagoas e região patrocinam a seção local e a mostra do mês, com marca no portal.</p></li>
+      <li><h3>Secretaria de Cultura</h3><p>Curadoria e vitrine oficial dos filmes de incentivo do município, ajudando na prestação de contas dos contemplados.</p></li>
+      <li><h3>Editais</h3><p>PNAB e editais de difusão audiovisual financiam plataformas de exibição e formação de público.</p></li>
+      <li><h3>Serviços Capucci Pro</h3><p>Legendagem, Libras, audiodescrição, remasterização, cartaz e trailer para realizadores.</p></li>
+      <li><h3>Sessões e mostras</h3><p>Exibições presenciais com votação do público, em parceria com cinemas, teatros e escolas.</p></li>
+      <li><h3>Apoiadores</h3><p>Quem quer manter o canal no ar apoia com conteúdo extra: bastidores, entrevistas e debates — sem trancar os filmes.</p></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <svg class="logo-symbol small" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M28 6 L74 23 L28 30 Z" fill="#39c53d"/>
+    <path d="M28 36 L60 53 L28 72 Z" fill="#ff1a1a"/>
+    <path d="M53 33 L90 58 L71 71 L42 46 Z" fill="#00b7eb"/>
+    <path d="M28 77 L80 62 L34 96 Z" fill="#ff7a00"/>
+  </svg>
+  <p><strong class="footer-name">SPLIZ</strong> — Um canal feito por você.<br>Aqui sua produção tem valor.</p>
+  <p class="footer-note">Filmes exibidos somente com autorização dos autores. Votação nesta versão fica salva no seu aparelho.</p>
+</footer>
+
+<div id="player-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="player-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close aria-label="Fechar player">✕</button>
+    <h3 id="player-title"></h3>
+    <div class="player-frame" id="player-frame"></div>
+    <p id="player-meta" class="player-meta"></p>
+    <div id="player-rating"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

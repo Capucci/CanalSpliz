@@ -1,0 +1,96 @@
+// SPLIZ — Catálogo de filmes
+// Para adicionar um filme, copie um bloco abaixo e preencha os campos.
+// youtubeId: apenas o código do vídeo (ex.: "NyXWaCGkQD4") ou "" se ainda não houver link autorizado.
+// authorization: "autorizado" ou "pendente" — nunca publique filme sem autorização do autor/produtor.
+// law: "Lei Paulo Gustavo", "Lei Aldir Blanc", "Edital municipal", "Edital estadual" etc.
+window.SPLIZ_FILMS = [
+  {
+    id: "segredos-do-porao",
+    title: "Segredos do Porão",
+    director: "Capucci Junior",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: 2026,
+    duration: "",
+    genre: "Terror",
+    law: "Cinema de Sete Lagoas",
+    seteLagoas: true,
+    authorization: "autorizado",
+    youtubeId: "NyXWaCGkQD4",
+    synopsis: "Filme de terror de Sete Lagoas, Audience Choice no Lift-Off em Londres e finalista no HorrorHound TV 2027. Exibição autorizada pelo autor.",
+    posterHue: 265
+  },
+  {
+    id: "excisao",
+    title: "Excisão",
+    director: "",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: "",
+    duration: "",
+    genre: "",
+    law: "Cinema de Sete Lagoas",
+    seteLagoas: true,
+    authorization: "pendente",
+    youtubeId: "",
+    synopsis: "Produção de Sete Lagoas. Aguardando autorização do autor para exibição na SPLIZ.",
+    posterHue: 350
+  },
+  {
+    id: "sombras-do-passado",
+    title: "Sombras do Passado",
+    director: "",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: "",
+    duration: "",
+    genre: "",
+    law: "Cinema de Sete Lagoas",
+    seteLagoas: true,
+    authorization: "pendente",
+    youtubeId: "",
+    synopsis: "Produção de Sete Lagoas. Aguardando autorização do autor para exibição na SPLIZ.",
+    posterHue: 220
+  },
+  {
+    id: "cinema-para-alem-de-filme",
+    title: "Cinema para além de filme",
+    director: "",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: "",
+    duration: "",
+    genre: "Documentário",
+    law: "Cinema de Sete Lagoas",
+    seteLagoas: true,
+    authorization: "pendente",
+    youtubeId: "",
+    synopsis: "Produção de Sete Lagoas. Aguardando autorização do autor para exibição na SPLIZ.",
+    posterHue: 160
+  },
+  {
+    id: "arte-que-salva-e-inclui",
+    title: "Arte que Salva e Inclui",
+    director: "",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: "",
+    duration: "",
+    genre: "",
+    law: "Cinema de Sete Lagoas",
+    seteLagoas: true,
+    authorization: "pendente",
+    youtubeId: "",
+    synopsis: "Produção de Sete Lagoas. Aguardando autorização do autor para exibição na SPLIZ.",
+    posterHue: 35
+  }
+  // Filmes nacionais da Lei Paulo Gustavo e da Lei Aldir Blanc entram aqui,
+  // sempre com autorização escrita do autor/produtor. Exemplo de estrutura:
+  // {
+  //   id: "meu-filme", title: "Meu Filme", director: "Nome", city: "Cidade",
+  //   state: "UF", year: 2025, duration: "20 min", genre: "Drama",
+  //   law: "Lei Paulo Gustavo", seteLagoas: false,
+  //   authorization: "autorizado", youtubeId: "CODIGO_DO_VIDEO",
+  //   synopsis: "Sinopse curta.", posterHue: 200
+  // }
+];
