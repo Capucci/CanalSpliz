@@ -200,7 +200,7 @@
     ].join("\n");
     // Envio direto por e-mail para a curadoria da SPLIZ.
     var subject = "SPLIZ — Envio de filme: " + fd.get("title");
-    window.location.href = "mailto:contato.capucci@yahoo.com.br?subject=" +
+    window.location.href = "mailto:curadoria@canalspliz.com.br?subject=" +
       encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
   });
 
