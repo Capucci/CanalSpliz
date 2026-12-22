@@ -198,15 +198,10 @@
       "",
       "Aqui minha produção tem valor. Dá um SPLIZ!"
     ].join("\n");
-    // Envio direto: abre o WhatsApp da curadoria com a mensagem pronta.
-    // O número não aparece no site; a pessoa só confirma o envio no WhatsApp.
-    var out = document.getElementById("submit-output");
-    out.value = msg;
-    document.getElementById("submit-output-wrap").hidden = false;
-    var wa = document.getElementById("submit-whatsapp");
-    wa.href = "https://wa.me/5531985201977?text=" + encodeURIComponent(msg);
-    wa.hidden = false;
-    window.open(wa.href, "_blank");
+    // Envio direto por e-mail para a curadoria da SPLIZ.
+    var subject = "SPLIZ — Envio de filme: " + fd.get("title");
+    window.location.href = "mailto:contato.capucci@yahoo.com.br?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
   });
 
   renderAll();
