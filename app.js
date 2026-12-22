@@ -194,15 +194,15 @@
       "",
       "Aqui minha produção tem valor. Dá um SPLIZ!"
     ].join("\n");
+    // Envio direto: abre o WhatsApp da curadoria com a mensagem pronta.
+    // O número não aparece no site; a pessoa só confirma o envio no WhatsApp.
     var out = document.getElementById("submit-output");
     out.value = msg;
     document.getElementById("submit-output-wrap").hidden = false;
     var wa = document.getElementById("submit-whatsapp");
     wa.href = "https://wa.me/5531985201977?text=" + encodeURIComponent(msg);
     wa.hidden = false;
-    wa.scrollIntoView({behavior:"smooth", block:"center"});
-    out.focus();
-    out.select();
+    window.open(wa.href, "_blank");
   });
 
   renderAll();
