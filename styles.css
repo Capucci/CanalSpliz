@@ -112,3 +112,10 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 .btn-send{font-size:1.15rem;padding:1rem 1.5rem;width:100%;letter-spacing:.03em}
 .form-hint{opacity:.75;font-size:.9rem;margin:.5rem 0 0}
 #submit-whatsapp{display:block;text-align:center;font-size:1.05rem;padding:.9rem 1.2rem;margin-top:.75rem}
+
+.poster{position:relative;overflow:hidden}
+.poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.poster-btn{border:0;padding:0;cursor:pointer;width:100%;font:inherit;color:inherit}
+.poster-btn .poster-play{position:relative;z-index:2}
+.poster-btn:hover .poster-img{transform:scale(1.04)}
+.poster-img{transition:transform .25s ease}

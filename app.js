@@ -59,11 +59,16 @@
     var canWatch = film.authorization === "autorizado" && film.youtubeId;
     var meta = [film.director, film.city && (film.city + (film.state ? "/" + film.state : "")), film.year, film.genre, film.duration]
       .filter(Boolean).join(" · ");
-    return '<article class="film-card">' +
-      '<div class="poster" style="background:linear-gradient(135deg,hsl(' + hue + ',65%,32%),hsl(' + ((hue + 60) % 360) + ',70%,14%))">' +
+    var thumb = film.youtubeId
+      ? '<img class="poster-img" src="https://i.ytimg.com/vi/' + encodeURIComponent(film.youtubeId) + '/hqdefault.jpg" alt="Capa de ' + esc(film.title) + '" loading="lazy">'
+      : "";
+    var posterInner = thumb +
         (canWatch ? '<span class="poster-play" aria-hidden="true">▶</span>' : "") +
-        '<span class="poster-title">' + esc(film.title) + "</span>" +
-      "</div>" +
+        (thumb ? "" : '<span class="poster-title">' + esc(film.title) + "</span>");
+    var poster = canWatch
+      ? '<button type="button" class="poster poster-btn" data-watch="' + esc(film.id) + '" aria-label="Assistir ' + esc(film.title) + '" style="background:linear-gradient(135deg,hsl(' + hue + ',65%,32%),hsl(' + ((hue + 60) % 360) + ',70%,14%))">' + posterInner + "</button>"
+      : '<div class="poster" style="background:linear-gradient(135deg,hsl(' + hue + ',65%,32%),hsl(' + ((hue + 60) % 360) + ',70%,14%))">' + posterInner + "</div>";
+    return '<article class="film-card">' + poster +
       '<div class="film-body">' +
         "<h3>" + esc(film.title) + "</h3>" +
         '<div class="badges">' + badges(film) + "</div>" +
@@ -138,7 +143,7 @@
     document.getElementById("player-title").textContent = film.title;
     document.getElementById("player-frame").innerHTML =
       '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(film.youtubeId) +
-      '?rel=0" title="Assistir ' + esc(film.title) + ' no YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      '?rel=0&autoplay=1" title="Assistir ' + esc(film.title) + ' no YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     document.getElementById("player-meta").innerHTML =
       esc([film.director, film.city, film.law].filter(Boolean).join(" · ")) +
       ' · <a href="https://youtu.be/' + encodeURIComponent(film.youtubeId) + '" target="_blank" rel="noopener">Abrir no YouTube</a>';
