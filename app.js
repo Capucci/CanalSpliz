@@ -198,12 +198,29 @@
       "",
       "Aqui minha produção tem valor. Dá um SPLIZ!"
     ].join("\n");
-    // Envio direto por e-mail para a curadoria da SPLIZ.
+    // Envio real direto do site para a curadoria (sem abrir o e-mail do visitante).
     var subject = "SPLIZ — Envio de filme: " + fd.get("title");
     var ok = document.getElementById("send-success");
-    if (ok) { ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
-    window.location.href = "mailto:curadoria@canalspliz.com.br?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+    var btn = ev.target.querySelector(".btn-send");
+    if (btn) { btn.disabled = true; btn.textContent = "ENVIANDO…"; }
+    fetch("https://formsubmit.co/ajax/curadoria@canalspliz.com.br", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ _subject: subject, message: msg, _template: "table" })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (btn) { btn.disabled = false; btn.textContent = "▶ ENVIAR FILME"; }
+      if (ok) {
+        ok.innerHTML = "✅ <strong>Seu filme foi enviado com sucesso!</strong><br>A curadoria da SPLIZ recebeu, confere a autorização e o filme entra no catálogo. Obrigado — aqui sua produção tem valor!";
+        ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      ev.target.reset();
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "▶ ENVIAR FILME"; }
+      if (ok) {
+        ok.innerHTML = "⚠️ <strong>Não conseguimos enviar agora.</strong><br>Tente de novo em alguns minutos ou escreva para curadoria@canalspliz.com.br.";
+        ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
   });
 
   renderAll();
