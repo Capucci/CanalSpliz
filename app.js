@@ -209,11 +209,22 @@
       body: JSON.stringify({ _subject: subject, message: msg, _template: "table" })
     }).then(function (r) { return r.json(); }).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = "▶ ENVIAR FILME"; }
-      if (ok) {
+      // O FormSubmit responde HTTP 200 também quando recusa/aguarda ativação,
+      // com success como a string "false" — só é envio de verdade se for true.
+      var sent = data && (data.success === true || data.success === "true");
+      var needsActivation = data && /activ/i.test(String(data.message || ""));
+      if (!ok) return;
+      if (sent) {
         ok.innerHTML = "✅ <strong>Seu filme foi enviado com sucesso!</strong><br>A curadoria da SPLIZ recebeu, confere a autorização e o filme entra no catálogo. Obrigado — aqui sua produção tem valor!";
         ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+        ev.target.reset();
+      } else if (needsActivation) {
+        ok.innerHTML = "⚠️ <strong>Quase lá — falta ativar o envio.</strong><br>O serviço mandou um e-mail de ativação para a curadoria. Depois que o dono da SPLIZ clicar em “Activate Form”, toque em ENVIAR FILME de novo. Seus dados continuam preenchidos aqui.";
+        ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        ok.innerHTML = "⚠️ <strong>Não conseguimos enviar agora.</strong><br>Seus dados continuam preenchidos. Tente de novo em alguns minutos ou escreva para curadoria@canalspliz.com.br.";
+        ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-      ev.target.reset();
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = "▶ ENVIAR FILME"; }
       if (ok) {
