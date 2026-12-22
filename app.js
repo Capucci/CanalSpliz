@@ -27,7 +27,7 @@
   function ratingText(film) {
     var r = ratings[film.id];
     if (!r || !r.votes) return "Sem votos ainda";
-    return avg(film).toFixed(1).replace(".", ",") + " ★ · " + r.votes + (r.votes === 1 ? " voto" : " votos");
+    return "Nota " + (avg(film) * 2).toFixed(1).replace(".", ",") + " de 10 · " + r.votes + (r.votes === 1 ? " voto" : " votos");
   }
 
   function badges(film) {
@@ -104,14 +104,12 @@
   }
   function renderRanking() {
     var voted = films.filter(function (f) { return ratings[f.id] && ratings[f.id].votes; });
-    var best = voted.slice().sort(function (a, b) { return avg(b) - avg(a) || ratings[b.id].votes - ratings[a.id].votes; });
-    var worst = voted.slice().sort(function (a, b) { return avg(a) - avg(b) || ratings[b.id].votes - ratings[a.id].votes; });
+    var best = voted.slice().sort(function (a, b) { return avg(b) - avg(a) || ratings[b.id].votes - ratings[a.id].votes; }); });
     function item(f) {
       return "<li><span>" + esc(f.title) + (f.seteLagoas ? " ★" : "") + '</span><span class="score">' +
         avg(f).toFixed(1).replace(".", ",") + " ★ (" + ratings[f.id].votes + ")</span></li>";
     }
     document.getElementById("ranking-best").innerHTML = best.map(item).join("");
-    document.getElementById("ranking-worst").innerHTML = worst.map(item).join("");
     document.getElementById("ranking-empty").hidden = voted.length > 0;
   }
   function renderAll() { renderCatalog(); renderLocal(); renderRanking(); }
@@ -192,6 +190,7 @@
       "Direção: " + fd.get("director"),
       "Cidade/UF: " + fd.get("city") + (fd.get("state") ? "/" + fd.get("state") : ""),
       "Lei/edital: " + fd.get("law"),
+      "Sinopse: " + fd.get("synopsis"),
       "Link no YouTube: " + fd.get("youtube"),
       "Contato: " + fd.get("contact"),
       "",

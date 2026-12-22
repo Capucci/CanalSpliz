@@ -69,15 +69,11 @@
 
   <section id="ranking" class="section" aria-labelledby="ranking-title">
     <h2 id="ranking-title">Ranking SPLIZ</h2>
-    <p class="section-sub">O público classifica com 1 a 5 estrelas. Nesta primeira versão os votos ficam salvos neste aparelho; os votos globais de todo mundo vêm na próxima etapa.</p>
+    <p class="section-sub">O público classifica com estrelas e cada filme recebe uma nota de 0 a 10. Nesta primeira versão os votos ficam salvos neste aparelho; os votos globais de todo mundo vêm na próxima etapa.</p>
     <div class="ranking-cols">
       <div>
-        <h3>🏆 Os melhores</h3>
+        <h3>🏆 Os mais bem avaliados</h3>
         <ol id="ranking-best" class="ranking-list"></ol>
-      </div>
-      <div>
-        <h3>Os piores</h3>
-        <ol id="ranking-worst" class="ranking-list"></ol>
       </div>
     </div>
     <p id="ranking-empty" class="empty">Ainda sem votos. Assista a um filme no catálogo e dê suas estrelas!</p>
@@ -102,6 +98,7 @@
           <option>Outro</option>
         </select>
       </label>
+      <label>Sinopse do filme *<textarea name="synopsis" rows="4" required maxlength="600" placeholder="Conte em poucas linhas a história do seu filme. É esse texto que o público lê na SPLIZ."></textarea></label>
       <label>Link do filme no YouTube *<input name="youtube" type="url" required placeholder="https://youtu.be/…"></label>
       <label>Seu nome e WhatsApp/e-mail *<input name="contact" required></label>
       <label class="check">
