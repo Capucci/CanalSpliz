@@ -198,7 +198,7 @@
     out.value = msg;
     document.getElementById("submit-output-wrap").hidden = false;
     var wa = document.getElementById("submit-whatsapp");
-    wa.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    wa.href = "https://wa.me/5531985201977?text=" + encodeURIComponent(msg);
     wa.hidden = false;
     wa.scrollIntoView({behavior:"smooth", block:"center"});
     out.focus();
