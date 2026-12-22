@@ -119,3 +119,5 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 .poster-btn .poster-play{position:relative;z-index:2}
 .poster-btn:hover .poster-img{transform:scale(1.04)}
 .poster-img{transition:transform .25s ease}
+
+.send-success{margin-top:16px;padding:16px;border:2px solid #2e9e4f;border-radius:12px;background:rgba(46,158,79,.15);color:#dff5e3;font-size:1.05rem;line-height:1.5}
