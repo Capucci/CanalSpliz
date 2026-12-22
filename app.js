@@ -188,6 +188,8 @@
       "",
       "Título: " + fd.get("title"),
       "Direção: " + fd.get("director"),
+      "Ano de produção: " + fd.get("year"),
+      "Gênero: " + fd.get("genre"),
       "Cidade/UF: " + fd.get("city") + (fd.get("state") ? "/" + fd.get("state") : ""),
       "Lei/edital: " + fd.get("law"),
       "Sinopse: " + fd.get("synopsis"),
