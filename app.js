@@ -104,7 +104,7 @@
   }
   function renderRanking() {
     var voted = films.filter(function (f) { return ratings[f.id] && ratings[f.id].votes; });
-    var best = voted.slice().sort(function (a, b) { return avg(b) - avg(a) || ratings[b.id].votes - ratings[a.id].votes; }); });
+    var best = voted.slice().sort(function (a, b) { return avg(b) - avg(a) || ratings[b.id].votes - ratings[a.id].votes; });
     function item(f) {
       return "<li><span>" + esc(f.title) + (f.seteLagoas ? " ★" : "") + '</span><span class="score">' +
         avg(f).toFixed(1).replace(".", ",") + " ★ (" + ratings[f.id].votes + ")</span></li>";
