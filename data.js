@@ -21,6 +21,22 @@ window.SPLIZ_FILMS = [
     posterHue: 265
   },
   {
+    id: "o-homem-mau",
+    title: "O Homem Mau",
+    director: "Capucci Junior",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: 2026,
+    duration: "Trailer",
+    genre: "Suspense",
+    law: "Edital municipal",
+    seteLagoas: true,
+    authorization: "autorizado",
+    youtubeId: "G_d2Iv7Ecio",
+    synopsis: "Curta de Capucci Junior com Melissa Capucci, 7 seleções oficiais em festivais. Por enquanto a SPLIZ exibe o trailer oficial; o filme completo entra após a carreira em festivais.",
+    posterHue: 0
+  },
+  {
     id: "excisao",
     title: "Excisão",
     director: "",
