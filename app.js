@@ -57,7 +57,7 @@
   function cardHtml(film) {
     var hue = film.posterHue || 220;
     var canWatch = film.authorization === "autorizado" && film.youtubeId;
-    var meta = [film.director, film.city && (film.city + (film.state ? "/" + film.state : "")), film.year, film.genre, film.duration]
+    var meta = [film.director, film.city && (film.city + (film.state ? "/" + film.state : "")), film.year, film.genre, film.duration, film.law]
       .filter(Boolean).join(" · ");
     var thumb = film.youtubeId
       ? '<img class="poster-img" src="https://i.ytimg.com/vi/' + encodeURIComponent(film.youtubeId) + '/hqdefault.jpg" alt="Capa de ' + esc(film.title) + '" loading="lazy">'
@@ -86,7 +86,6 @@
 
   function matches(film) {
     if (currentFilter === "sete-lagoas" && !film.seteLagoas) return false;
-    if ((currentFilter === "Lei Paulo Gustavo" || currentFilter === "Lei Aldir Blanc") && film.law !== currentFilter) return false;
     if (currentSearch && film.title.toLowerCase().indexOf(currentSearch) === -1) return false;
     return true;
   }
