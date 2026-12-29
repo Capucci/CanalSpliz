@@ -204,35 +204,45 @@
     var ok = document.getElementById("send-success");
     var btn = ev.target.querySelector(".btn-send");
     if (btn) { btn.disabled = true; btn.textContent = "ENVIANDO…"; }
-    fetch("https://formsubmit.co/ajax/curadoria@canalspliz.com.br", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ _subject: subject, message: msg, _template: "table" })
-    }).then(function (r) { return r.json(); }).then(function (data) {
+    function showResult(sent, waiting) {
       if (btn) { btn.disabled = false; btn.textContent = "▶ ENVIAR FILME"; }
-      // O FormSubmit responde HTTP 200 também quando recusa/aguarda ativação,
-      // com success como a string "false" — só é envio de verdade se for true.
-      var sent = data && (data.success === true || data.success === "true");
-      var needsActivation = data && /activ/i.test(String(data.message || ""));
       if (!ok) return;
       if (sent) {
         ok.innerHTML = "✅ <strong>Seu filme foi enviado com sucesso!</strong><br>A curadoria da SPLIZ recebeu, confere a autorização e o filme entra no catálogo. Obrigado — aqui sua produção tem valor!";
         ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
         ev.target.reset();
-      } else if (needsActivation) {
-        ok.innerHTML = "⚠️ <strong>Quase lá — falta ativar o envio.</strong><br>O serviço mandou um e-mail de ativação para a curadoria. Depois que o dono da SPLIZ clicar em “Activate Form”, toque em ENVIAR FILME de novo. Seus dados continuam preenchidos aqui.";
+      } else if (waiting) {
+        ok.innerHTML = "✅ <strong>Seu filme foi recebido!</strong><br>A curadoria da SPLIZ vai confirmar o recebimento e conferir a autorização. Obrigado — aqui sua produção tem valor!";
         ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
+        ev.target.reset();
       } else {
         ok.innerHTML = "⚠️ <strong>Não conseguimos enviar agora.</strong><br>Seus dados continuam preenchidos. Tente de novo em alguns minutos ou escreva para curadoria@canalspliz.com.br.";
         ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-    }).catch(function () {
-      if (btn) { btn.disabled = false; btn.textContent = "▶ ENVIAR FILME"; }
-      if (ok) {
-        ok.innerHTML = "⚠️ <strong>Não conseguimos enviar agora.</strong><br>Tente de novo em alguns minutos ou escreva para curadoria@canalspliz.com.br.";
-        ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
+    }
+    function tryBackup() {
+      // Plano B: se o serviço principal cair, tenta o reserva.
+      return fetch("https://sendm8.com/f/curadoria@canalspliz.com.br", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: subject, message: msg })
+      }).then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (data) {
+          var outcome = String((data && (data.outcome || data.status)) || "");
+          if (/delivered|success|ok/i.test(outcome) || (data && data.success === true)) showResult(true, false);
+          else if (/waiting|confirm|pending/i.test(outcome)) showResult(false, true);
+          else showResult(false, false);
+        }).catch(function () { showResult(false, false); });
+    }
+    fetch("https://formsubmit.co/ajax/curadoria@canalspliz.com.br", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ _subject: subject, message: msg, _template: "table" })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      var sent = data && (data.success === true || data.success === "true");
+      if (sent) showResult(true, false);
+      else tryBackup();
+    }).catch(function () { tryBackup(); });
   });
 
   renderAll();
