@@ -216,7 +216,7 @@
         ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
         ev.target.reset();
       } else {
-        ok.innerHTML = "⚠️ <strong>Não conseguimos enviar agora.</strong><br>Seus dados continuam preenchidos. Tente de novo em alguns minutos ou escreva para curadoria@canalspliz.com.br.";
+        ok.innerHTML = "⚠️ <strong>Não conseguimos enviar agora.</strong><br>Seus dados continuam preenchidos. Toque no botão abaixo para enviar pelo seu e-mail, já preenchido:<br><br><a class=\"btn btn-primary\" href=\"mailto:curadoria@canalspliz.com.br?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg) + "\">✉️ Enviar pelo meu e-mail</a>";
         ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
