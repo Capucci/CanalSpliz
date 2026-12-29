@@ -37,6 +37,22 @@ window.SPLIZ_FILMS = [
     posterHue: 0
   },
   {
+    id: "beco-dos-repolhos",
+    title: "Beco dos Repolhos – A Viagem de Dona Altiva",
+    director: "Priscila Horta",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: 2024,
+    duration: "",
+    genre: "Drama",
+    law: "Lei Paulo Gustavo",
+    seteLagoas: true,
+    authorization: "autorizado",
+    youtubeId: "kia8He46CJ8",
+    synopsis: "Em uma viagem cheia de memórias e descobertas, Gustavo (Diego Brakke) acompanha sua avó, Dona Altiva (Lena Eva), até Jequitibá – capital mineira do Folclore – onde ela será homenageada como uma grande referência de sua cultura. No trajeto, entre estrada e histórias, o jovem se conecta com as raízes de sua família e do Beco dos Repolhos, no bairro Santa Luzia. Um road movie sensível sobre identidade, tradição e o que permanece no coração de quem valoriza sua origem.",
+    posterHue: 120
+  },
+  {
     id: "excisao",
     title: "Excisão",
     director: "",
