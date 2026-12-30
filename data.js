@@ -69,6 +69,22 @@ window.SPLIZ_FILMS = [
     posterHue: 200
   },
   {
+    id: "seeds-of-tomorrow",
+    title: "Seeds of Tomorrow",
+    director: "Capucci Junior",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: 2025,
+    duration: "",
+    genre: "Sci-Fi · Aventura",
+    law: "Produção independente",
+    seteLagoas: true,
+    authorization: "autorizado",
+    youtubeId: "lKtgZy0_6yY",
+    synopsis: "Em um mundo à beira do colapso, a idealista Evanah e seus companheiros lutam pela sobrevivência enquanto a elite dominante abandona o planeta moribundo. Após uma tragédia, Evanah e Adem escapam a bordo de uma cápsula ancestral e chegam a um novo mundo vibrante, onde a vida floresce de maneiras que jamais imaginaram. Sua jornada revela que a esperança pode renascer, mesmo após o fim de tudo o que um dia conheceram.",
+    posterHue: 150
+  },
+  {
     id: "excisao",
     title: "Excisão",
     director: "",
