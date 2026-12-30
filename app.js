@@ -120,7 +120,20 @@
     r.mine = stars;
     ratings[filmId] = r;
     saveRatings(ratings);
-    renderAll();
+    // Testeira em carrossel
+  var slides = document.querySelectorAll(".carousel-slide");
+  var dots = document.querySelectorAll(".carousel-dots span");
+  var slideIndex = 0;
+  function showSlide(n) {
+    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === n); });
+    dots.forEach(function (d, i) { d.classList.toggle("is-active", i === n); });
+  }
+  if (slides.length) {
+    showSlide(0);
+    setInterval(function () { slideIndex = (slideIndex + 1) % slides.length; showSlide(slideIndex); }, 4500);
+  }
+
+  renderAll();
     renderPlayerRating(filmId);
   }
 
@@ -244,6 +257,19 @@
       else tryBackup();
     }).catch(function () { tryBackup(); });
   });
+
+  // Testeira em carrossel
+  var slides = document.querySelectorAll(".carousel-slide");
+  var dots = document.querySelectorAll(".carousel-dots span");
+  var slideIndex = 0;
+  function showSlide(n) {
+    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === n); });
+    dots.forEach(function (d, i) { d.classList.toggle("is-active", i === n); });
+  }
+  if (slides.length) {
+    showSlide(0);
+    setInterval(function () { slideIndex = (slideIndex + 1) % slides.length; showSlide(slideIndex); }, 4500);
+  }
 
   renderAll();
 })();
