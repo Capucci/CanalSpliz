@@ -53,6 +53,22 @@ window.SPLIZ_FILMS = [
     posterHue: 120
   },
   {
+    id: "esquadrao-astral",
+    title: "Esquadrão Astral",
+    director: "Capucci Junior",
+    city: "Sete Lagoas",
+    state: "MG",
+    year: 2026,
+    duration: "",
+    genre: "Aventura",
+    law: "Animação original",
+    seteLagoas: true,
+    authorization: "autorizado",
+    youtubeId: "onhBektiFSc",
+    synopsis: "Esquadrão Astral é uma série de animação original de comédia e ficção científica sobre um trio improvável: um jovem capaz de sair do próprio corpo, uma detetive destemida e um cientista excêntrico. Juntos, eles investigam mistérios, enfrentam organizações criminosas perigosas e lutam para impedir que uma tecnologia revolucionária caia em mãos erradas.",
+    posterHue: 200
+  },
+  {
     id: "excisao",
     title: "Excisão",
     director: "",
